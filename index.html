@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair Solution Diagnostic</title>
+    <meta name="referrer" content="no-referrer">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex items-center justify-center p-4">
+
+    <div id="quiz-container" class="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
+        <div id="step-1">
+            <h2 class="text-2xl font-bold mb-4">What's your primary hair concern?</h2>
+            <div class="space-y-3">
+                <button onclick="nextStep('frizz')" class="w-full text-left p-4 border rounded-xl hover:bg-slate-100 transition">Unruly Frizz / Humidity Issues</button>
+                <button onclick="nextStep('damage')" class="w-full text-left p-4 border rounded-xl hover:bg-slate-100 transition">Dryness / Chemical Damage</button>
+                <button onclick="nextStep('scalp')" class="w-full text-left p-4 border rounded-xl hover:bg-slate-100 transition">Scalp Irritation / Thinning</button>
+            </div>
+        </div>
+
+        <div id="result" class="hidden text-center">
+            <h2 class="text-2xl font-bold mb-2 text-green-600">Protocol Identified</h2>
+            <p id="result-text" class="text-slate-600 mb-6 font-medium"></p>
+            <button onclick="redirect()" class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold hover:bg-slate-800 transition">
+                View Local Availability & Pricing
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let choice = '';
+        const links = {
+            'frizz': 'YOUR_SHAMPOO_LINK',
+            'damage': 'YOUR_NECTAR_LINK',
+            'scalp': 'YOUR_SCALP_TREATMENT_LINK'
+        };
+
+        function nextStep(val) {
+            choice = val;
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('result').classList.remove('hidden');
+            document.getElementById('result-text').innerText = 
+                val === 'frizz' ? 'The Smooth Perfect Acidic pH System' :
+                val === 'damage' ? 'The Argan & Keratin Reconstruction Nectar' :
+                'The Rejuvenating Scalp Oxygenation Treatment';
+        }
+
+        function redirect() {
+            window.location.href = links[choice];
+        }
+    </script>
+</body>
+</html>
